@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jack Meldrum</title>
+<meta name="description" content="Jack Meldrum, mechanical engineering sophomore at Stevens Institute of Technology. Race boat cooling, an autonomous robot, a drone shell comparison and more.">
+<meta property="og:title" content="Jack Meldrum">
+<meta property="og:description" content="Mechanical engineering portfolio: race boat cooling, an autonomous robot, a drone shell comparison and more.">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0b1417);--ink:light-dark(#0f1a1e,#edf5f6);--soft:light-dark(#4a585e,#abbbc0);
+--sea:light-dark(#1d4b55,#163d46);--hot:light-dark(#c8202f,#ff7d78);--cold:light-dark(#1f7fa6,#74c7e6);
+--rule:light-dark(#d5dfe2,#26373d);--hull:light-dark(#fff,#dfe9ec);--line:#0f1a1e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:auto;padding-inline:24px}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+h1{font-size:clamp(40px,6vw,52px);line-height:1.05;letter-spacing:-.025em;font-weight:700}
+h2{font-size:clamp(32px,4.4vw,44px);line-height:1.05;letter-spacing:-.022em;font-weight:700;text-wrap:balance}
+p{max-width:60ch;text-wrap:pretty}
+svg{display:block;width:100%;height:auto}
+
+/* top */
+.top{display:flex;justify-content:flex-end;gap:4px;padding-block:12px}
+.top a{padding:10px 12px;min-height:44px;text-decoration:none;font-weight:500}
+.top a:last-child{margin-right:-12px}
+.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 48px;align-items:end;padding-block:28px 8px}
+.intro p{font-size:clamp(18px,2vw,21px);line-height:1.45;max-width:46ch}
+.race{margin-top:20px}
+.race img{display:block;width:100%;height:max(46vw,min(75.3vw,82vh));object-fit:cover;object-position:50% 50%}
+.race figcaption,.shots figcaption,.shell figcaption,.past figcaption,.me figcaption,.season figcaption{font-size:14px;color:var(--soft);padding-top:10px}
+.flow{stroke-dasharray:3 19;animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+
+/* sections */
+section{padding-block:88px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:center}
+.copy{display:grid;gap:20px}
+.state{color:var(--soft);font-weight:500}
+h3{font-size:24px;line-height:1.2;letter-spacing:-.01em;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;margin-block:56px 72px}
+.stats b,.big{display:block;font-size:clamp(56px,8vw,88px);line-height:.95;letter-spacing:-.04em;font-weight:700;font-variant-numeric:tabular-nums}
+.stats div:first-child b,.big{color:var(--hot)}
+.stats span{display:block;margin-top:10px;max-width:30ch}
+.loops text{font-size:17px;font-weight:600;fill:var(--ink)}
+.past{margin-top:72px;align-items:start}
+.season{margin-top:88px}
+.past .copy{gap:12px}
+.past .copy h3+p+h3{margin-top:24px}
+.past img,.me img{display:block;width:100%;height:auto}
+.next{margin-top:72px}
+.next h3+p{margin-top:12px}
+.next .caught{margin-top:56px}
+.fleet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px;margin-top:28px}
+.fleet small,.steps small{display:block;font-size:15px;color:var(--soft)}
+.fleet b{display:block;font-size:20px;line-height:1.3;font-weight:600;margin-block:2px 8px}
+.steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px 24px}
+.steps li{border-top:4px solid var(--rule);padding-top:16px}
+.steps .now{border-color:var(--hot)}
+.steps .now small{color:var(--hot);font-weight:600}
+.steps b{display:block;font-size:20px;line-height:1.3;font-weight:600;margin-block:2px 6px}
+.limit{height:14px;background:var(--rule);margin-block:16px 10px}
+.limit i{display:block;height:100%;width:51.7%;background:var(--hot)}
+.top2{align-items:end}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.parts{border-top:1px solid var(--rule);font-size:16px}
+.parts div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding-block:9px;border-bottom:1px solid var(--rule)}
+.parts dt{color:var(--soft)}
+.line{background:linear-gradient(var(--rule),var(--rule)) center top/calc(100% - 48px) 1px no-repeat}
+
+/* drone band */
+.band{background:var(--sea);color:#fff}
+.band .state,.band figcaption{color:#d5e5e8}
+.band .two{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.shell img{display:block;width:auto;max-width:100%;height:auto;max-height:520px;margin:auto}
+.shell figcaption{text-align:center}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px;margin-top:56px}
+.three div{border-top:1px solid #ffffff59;padding-top:16px}
+.three p{margin-top:6px}
+
+/* camera */
+button{font-family:inherit;font-size:17px;font-weight:600;color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:0 24px;min-height:48px;cursor:pointer;justify-self:start}
+button:hover{background:var(--hot)}
+.layer{transition:transform .09s linear}
+.bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px;align-items:center}
+.about{display:grid;gap:28px}
+.about dt{color:var(--soft);margin-bottom:6px}
+
+footer{background:var(--sea);color:#fff;padding-block:72px 40px}
+footer .copy{gap:14px}
+footer p{font-size:clamp(18px,2vw,21px)}
+footer a:hover{color:#fff;text-decoration-thickness:3px}
+footer :focus-visible{outline-color:#fff}
+footer small{display:block;margin-top:40px;font-size:14px}
+
+@media(max-width:760px){
+ section{padding-block:60px}
+ .intro,.two,.band .two,.stats,.three,.bio{grid-template-columns:minmax(0,1fr)}
+ .intro{padding-block:8px 4px}
+ .stats{gap:28px;margin-block:40px 56px}
+ .loops text{font-size:27px}
+ .fleet{grid-template-columns:minmax(0,1fr)}
+ .past,.next{margin-top:56px}
+ .steps{grid-template-columns:minmax(0,1fr);row-gap:28px}
+ .shots{grid-template-columns:minmax(0,1fr)}
+ .three{gap:20px;margin-top:40px}
+ .art{order:2}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flow{animation:none}.layer{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav class="top" aria-label="Main"><a href="#boats">Boats</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <div class="intro">
+      <h1>Jack Meldrum</h1>
+      <p>I’m a mechanical engineering sophomore at Stevens Institute of Technology. I lead cooling for Stevens Electric Boatworks, a student team that builds and races electric boats.</p>
+    </div>
+  </div>
+  <figure class="race">
+    <img src="img/boat.jpg" width="2400" height="1807" alt="The cream-colored Stevens electric boat from behind, with a driver steering, the motor and yellow cables at the back, and water pouring from a white pipe at the stern">
+    <figcaption class="wrap">Our crewed boat on the water, with cooling water leaving at the stern</figcaption>
+  </figure>
+</header>
+
+<main>
+<section id="boats" class="wrap">
+  <div class="copy">
+    <h2>Keeping electric race boats cool</h2>
+    <p>Our team races crewed and uncrewed boats at Promoting Electric Propulsion (PEP), a national college competition run by the American Society of Naval Engineers. The motor and electronics make heat the whole way. This season I lead cooling for both the crewed and uncrewed boats.</p>
+  </div>
+  <div class="stats">
+    <div><b>3rd</b><span>Our finish out of 11 crewed planing boats at PEP 2026, in 16:44. <a href="https://www.navalengineers.org/PEP26">Official results</a></span></div>
+    <div><b>10</b><span>People on the cooling team I lead</span></div>
+    <div><b>$3,000</b><span>Budget for the parts I choose and buy</span></div>
+  </div>
+  <div class="two past">
+    <figure><img src="img/cooling.jpg" width="804" height="680" loading="lazy" alt="Looking down into the back of the boat at grey pumps, black hoses and white pipes around the motor"><figcaption>Last season’s pumps and hoses, installed in the boat</figcaption></figure>
+    <div class="copy">
+      <h3>Last season: from numbers to a boat</h3>
+      <p>As a member of the cooling team, I calculated flow rate and head loss for a system with four pumps that cooled the motor, and modeled the tube layout in SolidWorks. Then I tested the pumps against my numbers and helped build the system into the boat.</p>
+      <h3>The one-hour fix</h3>
+      <p>On our first run at the competition, the boat threw water over its own stern faster than the bilge pump could clear it. We had an hour before the next run. I couldn’t stop the spray, so I cut down a plastic box and fixed it to the stern to contain it. It held, and we finished third.</p>
+    </div>
+  </div>
+  <div class="two season">
+    <div class="copy">
+      <h3>This season: cooling more than the motor</h3>
+      <p>Last season, the sealed loop only cooled the motor. On our new hydroplane, coolant goes through the motor controllers first, while it’s coldest, and then the motor. A heat exchanger passes the heat to seawater, which carries it overboard.</p>
+      <p>I lead the design from concept through testing, and work with the drivetrain and electrical teams so everything fits in the boat.</p>
+    </div>
+    <figure><svg class="loops" viewBox="0 0 640 372" role="img" aria-label="Diagram of the cooling for one motor. Cool coolant leaves the heat exchanger, runs through the motor controllers and then the motor, and returns hot to the heat exchanger. Seawater comes in, takes the heat in the exchanger and goes back out.">
+      <defs>
+        <linearGradient id="heat" gradientUnits="userSpaceOnUse" x1="0" y1="290" x2="0" y2="120"><stop offset="0" stop-color="#1f7fa6"/><stop offset="1" stop-color="#c8202f"/></linearGradient>
+        <marker id="tip" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--cold)"/></marker>
+      </defs>
+      <rect x="296" y="76" width="92" height="258" rx="10" fill="none" stroke="var(--ink)" stroke-width="3"/>
+      <path d="M324 290H52Q28 290 28 266V144Q28 120 52 120H162" fill="none" stroke="#1f7fa6" stroke-width="11" stroke-linejoin="round"/>
+      <path d="M162 120H324" fill="none" stroke="#c8202f" stroke-width="11"/>
+      <path d="M324 114.5V295.5" fill="none" stroke="url(#heat)" stroke-width="11"/>
+      <path class="flow" d="M324 120V290H52Q28 290 28 266V144Q28 120 52 120H324" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <path d="M632 290H360V120H616" fill="none" stroke="var(--cold)" stroke-width="11" stroke-linejoin="round" marker-end="url(#tip)"/>
+      <path class="flow" d="M632 290H360V120H606" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <g fill="var(--bg)" stroke="var(--ink)" stroke-width="3"><rect x="74" y="88" width="176" height="64" rx="8"/><rect x="74" y="258" width="176" height="64" rx="8"/></g>
+      <g text-anchor="middle">
+        <text x="162" y="128">Motor</text><text x="162" y="298">Controllers</text>
+        <text x="162" y="201">Sealed</text><text x="162" y="201" dy="1.2em">coolant</text>
+        <text x="342" y="56">Heat exchanger</text>
+        <text x="512" y="334">Seawater in</text><text x="512" y="94">Seawater out</text>
+      </g>
+    </svg><figcaption>The hydroplane has two motors. This shows the cooling for one.</figcaption></figure>
+  </div>
+  <div class="next">
+    <h3>Looking forward: three boats</h3>
+    <p>We race a crewed and an uncrewed boat every year. These are the next ones.</p>
+    <div class="fleet">
+      <div><small>2027, crewed</small><b>Hydroplane</b>
+      <p>I found this hull over the summer and got it to Stevens. It’s getting two Beyond AXM2 motors. At speed it lifts almost clear of the water, so even picking up seawater for the heat exchanger takes its own design. I’m working on that scoop with the team, and on an air duct for the motor compartment, fitted to a 3D scan of the boat’s cover.</p></div>
+      <div><small>2027, uncrewed</small><b>Last year’s crewed hull</b>
+      <p>The hull that topped 30 knots last spring comes back with a steering motor in place of the driver. It gets one DHX P40 motor and a new cooling system, with a WP120 pump moving coolant through the motor.</p></div>
+      <div><small>2028, uncrewed</small><b>Full carbon fiber hydroplane</b>
+      <p>The team is building this hull from scratch this year. It will run one Beyond AXM2 motor, with the same type of cooling as the crewed hydroplane.</p></div>
+    </div>
+    <h3 class="caught">Problems I’ve caught so far</h3>
+    <p>These changed the hydroplane’s design on paper. Testing comes next.</p>
+    <div class="fleet">
+      <div><b>A pump that would starve</b>
+      <p>The early plan drew seawater through an 8 mm hole. I questioned whether a pump could pull enough through it with the boat stopped. It couldn’t, so the intake is now 32 mm.</p></div>
+      <div><b>Rough air over the cover</b>
+      <p>The boat runs bow-up, with the driver’s head just ahead of the motor cover. That disturbs the air on top, so the duct goes high on the side instead.</p></div>
+      <div><b>Spray getting to the motors</b>
+      <p>The cover can’t be sealed and the stern was open. Now a fan pushes air in, so gaps leak outward, and a louvered panel closes the stern.</p></div>
+    </div>
+    <ol class="steps">
+      <li class="now"><small>Now</small><b>Design</b>Finish sizing the cooling and confirm parts with suppliers.</li>
+      <li><small>Next</small><b>Bench test</b>Run the pump, motor and heat exchanger on land and measure the real heat.</li>
+      <li><small>Then</small><b>First water runs</b>Log speed, temperature and flow, and adjust the system to match.</li>
+      <li><small>April 13–15, 2027</small><b>Race</b>Both 2027 boats at PEP East in Portsmouth, Virginia.</li>
+      <li><small>2028</small><b>Carbon fiber boat</b>The new uncrewed hydroplane races.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="projects" class="wrap line">
+  <div class="two top2">
+    <div class="copy">
+      <h2>Autonomous robot</h2>
+      <p>In Field Sustainable Systems with Sensors, my first-year design class, my team of three built a robot that had to avoid obstacles and stop at four points in order. Ultrasonic sensors on three sides spotted obstacles, and an ArUco marker on top let a camera track where it was.</p>
+      <p>I designed the 3D-printed body in SolidWorks, which took five versions, and worked on the display.</p>
+    </div>
+    <div>
+      <b class="big">1:33</b>
+      <div class="limit" role="img" aria-label="1 minute 33 seconds is about half of the 3 minute limit"><i></i></div>
+      <p>Final run, against a limit of 3:00</p>
+    </div>
+  </div>
+  <div class="shots">
+    <figure><img src="img/robot.jpg" width="1100" height="1100" loading="lazy" alt="The finished tracked robot on a workbench, with a purple 3D-printed body and ultrasonic sensors"><figcaption>The finished robot</figcaption></figure>
+    <figure><img src="img/robot-exploded.jpg" width="1100" height="1102" loading="lazy" alt="Exploded SolidWorks view of the robot showing the chassis, printed body, circuit board, sensors and display"><figcaption>Exploded view in SolidWorks, with the printed body shown in grey</figcaption></figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="two">
+      <div class="copy">
+        <h2>One drone shell, three designers</h2>
+        <p>I’m comparing three aerodynamic shells for a high-speed drone, all designed around the same parts list. SolidWorks Flow Simulation will show how they compare on drag. I’ll also weigh up mass, stiffness, design time and how easy each one is to make.</p>
+        <p class="state">In progress. Claude’s shell is modeled, and the other two are next.</p>
+      </div>
+      <figure class="shell"><img src="img/drone-shell.webp" width="1500" height="1849" alt="Render of a white bullet-shaped drone with four motors on an X-shaped set of wings"><figcaption>Claude’s shell</figcaption></figure>
+    </div>
+    <div class="three">
+      <div><h3>Me</h3><p>Up next. I’ll model it by hand in SolidWorks.</p></div>
+      <div><h3>Fusion</h3><p>Up next. I’ll set the limits and Fusion’s AI will generate the shape.</p></div>
+      <div><h3>Claude</h3><p>Modeled. Designed entirely by AI, now on revision 4.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="two">
+    <svg class="art" id="camera" viewBox="0 0 540 470" role="img" aria-label="Illustration of a camera with four lenses in a row, under a photo of a sailboat and a buoy">
+      <defs><clipPath id="photo"><rect x="30" y="4" width="480" height="270" rx="4"/></clipPath></defs>
+      <g clip-path="url(#photo)">
+        <rect x="30" y="4" width="480" height="270" fill="light-dark(#e9f7fa,#17323b)"/>
+        <g class="layer" data-d="1"><circle cx="410" cy="70" r="26" fill="var(--hot)"/></g>
+        <g class="layer" data-d="3"><path d="M-40 160L70 104L150 146L250 92L360 150L450 118L600 164V190H-40Z" fill="light-dark(#b4c9cf,#2d4d57)"/></g>
+        <path d="M0 160H560V290H0Z" fill="light-dark(#4f8794,#235763)"/>
+        <g class="layer" data-d="10"><path d="M236 192H342L326 214H252Z" fill="var(--line)"/><path d="M288 186V84L342 186Z" fill="var(--hull)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/><path d="M280 186V102L240 186Z" fill="var(--hull)" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/></g>
+        <g class="layer" data-d="30"><path d="M100 262L116 150H148L164 262Z" fill="var(--hot)" stroke="var(--line)" stroke-width="3.5" stroke-linejoin="round"/><path d="M111 186H153L158 220H106Z" fill="var(--hull)" stroke="var(--line)" stroke-width="3"/><circle cx="132" cy="138" r="12" fill="var(--hull)" stroke="var(--line)" stroke-width="3.5"/><path d="M80 258H184L172 300H92Z" fill="var(--line)"/></g>
+      </g>
+      <rect id="flash" x="30" y="4" width="480" height="270" rx="4" fill="#fff" opacity="0"/>
+      <rect x="30" y="4" width="480" height="270" rx="4" fill="none" stroke="var(--ink)" stroke-width="3"/>
+      <g stroke="var(--line)" stroke-width="4" stroke-linejoin="round">
+        <rect x="396" y="308" width="58" height="24" rx="7" fill="var(--hot)"/>
+        <rect x="30" y="324" width="480" height="140" rx="22" fill="var(--hull)"/>
+      </g>
+      <g id="lenses"></g>
+    </svg>
+    <div class="copy">
+      <h2>Four-lens camera</h2>
+      <p>A Raspberry Pi 4B will run four ESP32-CAM modules and take one shot, four at the same instant, or four in a row. When they fire together, each lens sees the scene from a slightly different spot, and that shift gives the photo depth.</p>
+      <p class="state">In progress. I’m wiring the electronics and modeling the case for 3D printing.</p>
+      <button id="shoot" type="button">See how it works</button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap line">
+  <div class="two">
+    <div class="copy">
+      <h2>Chili’s finder</h2>
+      <p>A handheld compass designed to ignore north and point to the nearest Chili’s. GPS finds where you are, a tilt-corrected sensor finds which way you’re facing, and a round screen draws the needle.</p>
+      <p class="state">Each part is modeled in SolidWorks. Printing and assembly are next.</p>
+      <dl class="parts">
+        <div><dt>Controller</dt><dd>ESP32-S3 SuperMini</dd></div>
+        <div><dt>GPS</dt><dd>Beitian BE-220</dd></div>
+        <div><dt>Compass and tilt</dt><dd>LSM303AGR</dd></div>
+        <div><dt>Screen</dt><dd>1.28-inch round LCD</dd></div>
+        <div><dt>Power</dt><dd>3.7 V LiPo, USB-C charging</dd></div>
+      </dl>
+    </div>
+    <svg class="art" id="compass" viewBox="0 0 440 440" role="img" aria-label="Illustration of a round handheld compass with a red needle on its screen">
+      <circle cx="220" cy="220" r="212" fill="var(--sea)"/>
+      <g stroke="var(--line)" stroke-width="4">
+        <rect x="196" y="40" width="48" height="34" rx="8" fill="var(--hull)"/>
+        <circle cx="220" cy="224" r="158" fill="var(--hull)"/>
+        <circle cx="220" cy="224" r="122" fill="#0f1a1e"/>
+      </g>
+      <g id="ticks" stroke="#edf5f6" stroke-width="3" stroke-linecap="round"></g>
+      <g id="needle" style="transform-origin:220px 224px;transform:rotate(38deg)">
+        <path d="M220 124L240 224H200Z" fill="#ff5a4c"/><path d="M220 324L240 224H200Z" fill="#edf5f6"/>
+      </g>
+      <circle cx="220" cy="224" r="11" fill="#0f1a1e" stroke="#edf5f6" stroke-width="4"/>
+    </svg>
+  </div>
+</section>
+
+<section id="about" class="wrap line">
+  <div class="bio">
+    <figure class="me"><img src="img/jack.jpg" width="1800" height="1200" loading="lazy" alt="Jack in the center in a red team shirt and tan cap, seen from behind, with teammates on a boat ramp looking out over the docks and water"><figcaption>At PEP 2026 with the team. I’m in the center.</figcaption></figure>
+    <div class="copy">
+      <h2 style="margin-bottom:12px">About</h2>
+  <dl class="about">
+    <div><dt>Education</dt><dd>B.E. in Mechanical Engineering, Stevens Institute of Technology, May 2029</dd></div>
+    <div><dt>Experience</dt><dd>Undergraduate intern, Prototype Object Fabrication (PROOF) Lab at Stevens, since December 2026. I help students and faculty design and make parts on 3D printers and a 3-axis mill.</dd></div>
+    <div><dt>Tools</dt><dd>SolidWorks, Autodesk Fusion, AutoCAD, C++, 3D printing, composites, woodworking</dd></div>
+  </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap copy">
+    <h2>Get in touch</h2>
+    <p>I’m looking for a summer 2027 engineering internship, and I’m available after May 18.</p>
+    <p><a href="mailto:meldrumjack.0808@gmail.com">meldrumjack.0808@gmail.com</a></p>
+    <p><a href="https://www.linkedin.com/in/jack-meldrum-2001a038a">LinkedIn</a></p>
+    <small>The compass and camera pictures are drawings, not photos.</small>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)');
+
+// compass
+$('#ticks').innerHTML=[...Array(12)].map((_,i)=>`<path d="M220 ${i%3?116:114}V${i%3?122:130}" transform="rotate(${i*30} 220 224)"/>`).join('');
+let turn=38;
+addEventListener('pointermove',e=>{
+  if(still.matches)return;
+  const r=$('#compass').getBoundingClientRect();
+  if(r.bottom<0||r.top>innerHeight)return;
+  const to=Math.atan2(e.clientX-r.left-r.width/2,r.top+r.height*.51-e.clientY)*180/Math.PI;
+  turn+=((to-turn)%360+540)%360-180;
+  $('#needle').style.transform=`rotate(${turn}deg)`;
+},{passive:true});
+
+// camera
+$('#lenses').innerHTML=[0,1,2,3].map(i=>`<g><circle cx="${96+i*116}" cy="394" r="46" fill="#0f1a1e"/><circle class="ring" cx="${96+i*116}" cy="394" r="34" fill="none" stroke="#5f7780" stroke-width="5"/><circle cx="${84+i*116}" cy="382" r="8" fill="#edf5f6"/></g>`).join('');
+const layers=[...document.querySelectorAll('.layer')],rings=[...document.querySelectorAll('.ring')];
+const view=i=>{layers.forEach(l=>l.style.transform=`translateX(${(1.5-i)*l.dataset.d}px)`);rings.forEach((r,k)=>r.setAttribute('stroke',k===i?'#ff5a4c':'#5f7780'))};
+view(1);
+let timer;
+$('#shoot').addEventListener('click',()=>{
+  clearInterval(timer);
+  const order=[0,1,2,3,2,1];let n=0;
+  if(still.matches){view(+($('#shoot').dataset.i=((+$('#shoot').dataset.i||0)+1)%4));return}
+  $('#flash').animate([{opacity:.95},{opacity:0}],{duration:420,easing:'ease-out'});
+  rings.forEach(r=>r.setAttribute('stroke','#ff5a4c'));
+  timer=setInterval(()=>{view(order[n%6]);if(++n>31){clearInterval(timer);view(1)}},130);
+});
+}
+</script>
+</body>
+</html>
