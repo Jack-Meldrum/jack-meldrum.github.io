@@ -78,6 +78,7 @@ h3{font-size:24px;line-height:1.2;letter-spacing:-.01em;font-weight:600}
 .cad{margin-top:56px}
 .cad img{display:block;width:100%;max-width:560px;height:auto;margin-inline:auto}
 .cad figcaption{text-align:center}
+.wip{display:inline-block;margin-right:8px;padding:2px 10px;border-radius:999px;background:var(--hot);color:var(--bg);font-weight:600}
 .line{background:linear-gradient(var(--rule),var(--rule)) center top/calc(100% - 48px) 1px no-repeat}
 
 /* drone band */
@@ -286,7 +287,7 @@ footer small{display:block;margin-top:40px;font-size:14px}
     <div class="copy">
       <h2>Chili’s finder</h2>
       <p>A handheld compass designed to ignore north and point to the nearest Chili’s. GPS finds where you are, a tilt-corrected sensor finds which way you’re facing, and a round screen draws the needle.</p>
-      <p class="state">In progress. The pepper-shaped shell is modeled in SolidWorks with every part placed inside, and I’m adding ribs to space out and hold each one. Printing and assembly are next.</p>
+      <p class="state">Early and rough. The pepper-shaped shell is a first pass in SolidWorks. Every part is placed inside, but nothing holds them yet, so I’m adding ribs to space out and secure each one.</p>
       <dl class="parts">
         <div><dt>Controller</dt><dd>ESP32-S3 SuperMini</dd></div>
         <div><dt>GPS</dt><dd>Beitian BE-220</dd></div>
@@ -309,7 +310,14 @@ footer small{display:block;margin-top:40px;font-size:14px}
       <circle cx="220" cy="224" r="11" fill="#0f1a1e" stroke="#edf5f6" stroke-width="4"/>
     </svg>
   </div>
-  <figure class="cad"><img src="img/chilis-case.jpg" width="1100" height="1192" loading="lazy" alt="SolidWorks model of the pepper-shaped case, shelled, with the battery, ESP32, GPS and compass sensor placed inside and the round screen beside it"><figcaption>The shelled case in SolidWorks, with every part placed inside</figcaption></figure>
+  <ol class="steps">
+    <li><small>Done</small><b>Parts chosen</b>Controller, GPS, compass sensor, screen and battery.</li>
+    <li><small>Done</small><b>Case outline</b>Traced at 60 × 100 mm and shelled in SolidWorks.</li>
+    <li class="now"><small>Now</small><b>Fitting the parts</b>Every part is placed. Ribs to hold them are going in.</li>
+    <li><small>Next</small><b>Print and assemble</b>Print the case, then wire and fit everything inside.</li>
+    <li><small>Then</small><b>Code and test</b>Point the needle at a real Chili’s.</li>
+  </ol>
+  <figure class="cad"><img src="img/chilis-case.jpg" width="1100" height="1192" loading="lazy" alt="Rough first-pass SolidWorks model of the pepper-shaped case, shelled, with the battery, ESP32, GPS and compass sensor placed inside and the round screen beside it"><figcaption><b class="wip">Work in progress</b> A rough first pass. The parts are placed but not secured yet.</figcaption></figure>
 </section>
 
 <section id="about" class="wrap line">
